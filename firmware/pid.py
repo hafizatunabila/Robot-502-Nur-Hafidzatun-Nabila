@@ -1,8 +1,14 @@
 class PID:
-    def __init__(self, kp):
+    def __init__(self, kp, ki, kd):
         self.kp = kp
+        self.ki = ki
+        self.kd = kd
+        self.integral = 0.0
+        self.prev_error = 0.0
 
-    def update(self, setpoint, measured):
+    def update(self, setpoint, measured, dt):
         error = setpoint - measured
-        return self.kp * error
-    
+        self.integral += error * dt
+        derivative = (error - self.prev_error) / dt
+        self.prev_error = error
+        return self.kp * error + self.ki * self.integral + self.kd * derivative
