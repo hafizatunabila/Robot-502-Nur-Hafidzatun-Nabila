@@ -5,3 +5,4 @@ log/
 *.db3
 .env
 .vscode/
+__pycache__/
